@@ -309,6 +309,12 @@ fn ansi_sgr_item(s: &[u8]) -> IResult<&[u8], AnsiItem> {
             let (s, color) = color(s)?;
             (s, Some(color))
         }
+        // Underline color: not supported, but its arguments must not be read as codes.
+        _ if c == 58 => {
+            let (s, _) = opt(tag(";")).parse(s)?;
+            let (s, _) = color(s)?;
+            (s, None)
+        }
         _ => (s, None),
     };
     let (s, _) = opt(tag(";")).parse(s)?;

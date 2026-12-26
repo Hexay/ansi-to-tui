@@ -324,6 +324,16 @@ fn sgr_4_and_24_toggle_underline() {
 }
 
 #[test]
+fn sgr_58_underline_color_is_ignored() {
+    let bytes = b"\x1b[4;58;5;1mone\x1b[58;2;255;0;31;1mtwo".to_vec();
+    let output = Text::from(Line::from(vec![
+        "one".underlined(),
+        "two".underlined().bold(),
+    ]));
+    test_both(bytes, output);
+}
+
+#[test]
 fn sgr_5_and_25_toggle_slow_blink() {
     let bytes = "not, \x1b[5mblinking\x1b[25m, not anymore"
         .as_bytes()
